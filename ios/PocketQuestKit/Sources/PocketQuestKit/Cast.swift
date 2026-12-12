@@ -82,7 +82,7 @@ public func placeFriends(in spec: GameSpec, count: Int) -> [[Pos]] {
 public func friendLine(friend: String, form: GameForm, level: Int, exitOpen: Bool) -> String {
     if exitOpen { return "\(friend): You got them all! Run for the door!" }
     let lines = [
-        "\(friend): Grab every \(form.collectible) and the door will open!",
+        "\(friend): Grab all the \(form.collectible) and the door will open!",
         "\(friend): Watch out for the \(form.villain)!",
         "\(friend): Go, \(form.heroName), go! I believe in you!",
         "\(friend): I'll keep a lookout. You find the \(form.collectible)!",
