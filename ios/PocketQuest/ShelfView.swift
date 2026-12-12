@@ -41,9 +41,27 @@ struct ShelfView: View {
             reload()
             if !loaded {
                 loaded = true
+                #if DEBUG
+                if UserDefaults.standard.bool(forKey: "demoMakeGame") { return }
+                #endif
                 if games.isEmpty { editor = NewGameModel() }
             }
         }
+        #if DEBUG
+        // For simulator checks: `-demoMakeGame YES -demoPhotoPaths /a.jpg` makes a game from those photos
+        // with default roles and story, saves it, and starts playing it.
+        .task {
+            guard UserDefaults.standard.bool(forKey: "demoMakeGame"),
+                  let paths = UserDefaults.standard.string(forKey: "demoPhotoPaths") else { return }
+            let model = NewGameModel()
+            model.story = "The heroes set out at dawn. The baddies were waiting. Nobody gives up. Home at last!"
+            await model.add(paths.split(separator: ",").compactMap { FileManager.default.contents(atPath: String($0)) })
+            if let file = try? await model.save() {
+                reload()
+                playing = SavedGame(file: file)
+            }
+        }
+        #endif
         .fullScreenCover(item: $editor) { model in
             NewGameView(model: model, onSaved: { file in
                 editor = nil

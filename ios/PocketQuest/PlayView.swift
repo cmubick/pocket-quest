@@ -2,35 +2,82 @@ import PocketQuestKit
 import SpriteKit
 import SwiftUI
 
-/// The game screen: SpriteKit for the level, SwiftUI for the HUD, story cards and the touch pad.
+/// The game screen, full screen: SpriteKit for the level, SwiftUI for the HUD and story cards.
+/// Swipe to step; keep the finger down to keep walking. A keyboard or game controller works too.
 struct PlayView: View {
     let game: PlayableGame
     var close: () -> Void
     @State private var state = PlayState()
     @State private var scene: GameScene?
+    @State private var anchor: CGPoint?
+
+    /// How far a finger travels before it counts as a swipe, in points.
+    static let swipeDistance: CGFloat = 22
 
     var body: some View {
-        VStack(spacing: 0) {
-            HUD(state: state, collectible: game.spec.form.collectible, close: close)
+        GeometryReader { geo in
             ZStack {
-                if let scene { SpriteView(scene: scene).aspectRatio(CGFloat(mapWidth) / CGFloat(mapHeight), contentMode: .fit) }
-                if let speech = state.speech {
-                    VStack {
+                Color.black
+                if let scene { SpriteView(scene: scene) }
+                VStack {
+                    HUD(state: state, collectible: game.spec.form.collectible, close: close)
+                    if let speech = state.speech {
                         Text(speech).font(.headline).padding(12)
                             .background(.white, in: .rect(cornerRadius: 14)).foregroundStyle(.black)
-                            .padding(.top, 8)
-                        Spacer()
+                            .padding(.horizontal)
+                            .transition(.opacity)
+                            .allowsHitTesting(false)
                     }
-                    .transition(.opacity)
+                    Spacer()
                 }
+                .padding(.top, geo.safeAreaInsets.top)
                 if let card = state.card { StoryCard(card: card, game: game, scene: scene, close: close) }
             }
-            Spacer(minLength: 0)
-            DPad(held: $state.held).padding(.bottom, 24)
+            .ignoresSafeArea()
+            .contentShape(Rectangle())
+            .gesture(swipes)
+            .onAppear {
+                if scene == nil {
+                    scene = GameScene(game: game, state: state, portrait: geo.size.height > geo.size.width)
+                }
+            }
         }
-        .background(Color.black.ignoresSafeArea())
-        .onAppear { if scene == nil { scene = GameScene(game: game, state: state) } }
+        .statusBarHidden()
+        .persistentSystemOverlays(.hidden)
         .animation(.easeInOut(duration: 0.2), value: state.speech)
+        #if DEBUG
+        // For simulator checks: `-demoSwipes right,right,down` taps Go, then swipes, and logs where the hero went.
+        .task(id: scene == nil) {
+            guard let scene, let list = UserDefaults.standard.string(forKey: "demoSwipes") else { return }
+            try? await Task.sleep(for: .seconds(1.5))
+            scene.beginLevel()
+            for word in list.split(separator: ",") {
+                let d: Direction? = switch word { case "right": .right; case "left": .left; case "up": .up; case "down": .down; default: nil }
+                guard let d else { continue }
+                try? await Task.sleep(for: .seconds(0.4))
+                scene.swipe(d)
+                try? await Task.sleep(for: .seconds(0.05))
+                scene.release()
+            }
+        }
+        #endif
+    }
+
+    /// Each time the finger travels `swipeDistance` one way, that's a swipe: the hero steps that way and keeps
+    /// walking while the finger stays down. Changing direction mid-drag turns the hero.
+    private var swipes: some Gesture {
+        DragGesture(minimumDistance: 10)
+            .onChanged { v in
+                let from = anchor ?? v.startLocation
+                let dx = v.location.x - from.x, dy = v.location.y - from.y
+                guard max(abs(dx), abs(dy)) >= Self.swipeDistance else { return }
+                anchor = v.location
+                scene?.swipe(abs(dx) > abs(dy) ? (dx > 0 ? .right : .left) : (dy > 0 ? .down : .up))
+            }
+            .onEnded { _ in
+                anchor = nil
+                scene?.release()
+            }
     }
 }
 
@@ -72,7 +119,7 @@ struct StoryCard: View {
                 if level == 0 { Text(game.spec.form.title).font(.largeTitle.bold()) }
                 Text(game.spec.levels[level].name).font(.title2.bold())
                 Text(game.spec.levels[level].intro).font(.title3).multilineTextAlignment(.center)
-                Text("Collect every \(game.spec.form.collectible), then reach the door.")
+                Text("Swipe to move. Collect every \(game.spec.form.collectible), then reach the door.")
                     .font(.callout).foregroundStyle(.secondary)
                 Button("Go!") { scene?.beginLevel() }.buttonStyle(.borderedProminent).controlSize(.large)
             case .levelDone:
@@ -95,34 +142,5 @@ struct StoryCard: View {
         .frame(maxWidth: 420)
         .background(.regularMaterial, in: .rect(cornerRadius: 24))
         .padding()
-    }
-}
-
-/// A big four-way pad. Holding a direction keeps the hero walking.
-struct DPad: View {
-    @Binding var held: Direction?
-
-    var body: some View {
-        VStack(spacing: 6) {
-            button(.up, "arrowtriangle.up.fill")
-            HStack(spacing: 70) {
-                button(.left, "arrowtriangle.left.fill")
-                button(.right, "arrowtriangle.right.fill")
-            }
-            button(.down, "arrowtriangle.down.fill")
-        }
-    }
-
-    private func button(_ d: Direction, _ symbol: String) -> some View {
-        Image(systemName: symbol)
-            .font(.system(size: 34))
-            .frame(width: 70, height: 64)
-            .background(Color.white.opacity(held == d ? 0.4 : 0.15), in: .rect(cornerRadius: 16))
-            .foregroundStyle(.white)
-            .gesture(DragGesture(minimumDistance: 0)
-                .onChanged { _ in held = d }
-                .onEnded { _ in if held == d { held = nil } })
-            .accessibilityLabel("\(d)")
-            .accessibilityAddTraits(.isButton)
     }
 }

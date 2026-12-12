@@ -19,8 +19,6 @@ final class PlayState {
     var level = 0
     var card: Card? = .intro(level: 0)
     var speech: String?
-    /// The direction held on the on-screen pad.
-    var held: Direction?
 }
 
 /// Draws a `GameSession` and runs its clock. One map cell is one `tileSize` sprite.
@@ -44,7 +42,13 @@ final class GameScene: SKScene {
     private var lastEnemyStep: TimeInterval = 0
     private var safeUntil: TimeInterval = 0
     private var now: TimeInterval = 0
-    private var lastHeld: Direction?
+    /// The swipe direction (on screen) the finger is still holding, so the hero keeps walking.
+    private var heldSwipe: Direction?
+    private var swipeJustStarted = false
+    private var nextRepeat: TimeInterval = 0
+    private var lastKey: Direction?
+    /// On a portrait screen the map is drawn turned a quarter (map x runs down the screen) so it fills the phone.
+    let portrait: Bool
     private var speechUntil: TimeInterval = 0
 
     static let heroRepeat: TimeInterval = 0.14
@@ -58,11 +62,13 @@ final class GameScene: SKScene {
         }
     }
 
-    init(game: PlayableGame, state: PlayState) {
+    init(game: PlayableGame, state: PlayState, portrait: Bool) {
         self.game = game
         self.state = state
+        self.portrait = portrait
         session = GameSession(spec: game.spec, friends: game.friendSlots)
-        super.init(size: CGSize(width: mapWidth * tileSize, height: mapHeight * tileSize))
+        let w = (portrait ? mapHeight : mapWidth) * tileSize, h = (portrait ? mapWidth : mapHeight) * tileSize
+        super.init(size: CGSize(width: w, height: h))
         scaleMode = .aspectFit
         backgroundColor = .black
         func tex(_ img: RGBAImage) -> SKTexture {
@@ -82,8 +88,34 @@ final class GameScene: SKScene {
     // MARK: - Drawing
 
     private func point(_ p: Pos) -> CGPoint {
-        CGPoint(x: (Double(p.x) + 0.5) * Double(tileSize), y: (Double(mapHeight - 1 - p.y) + 0.5) * Double(tileSize))
+        let t = Double(tileSize)
+        if portrait { return CGPoint(x: (Double(p.y) + 0.5) * t, y: (Double(mapWidth - 1 - p.x) + 0.5) * t) }
+        return CGPoint(x: (Double(p.x) + 0.5) * t, y: (Double(mapHeight - 1 - p.y) + 0.5) * t)
     }
+
+    /// A direction on screen, as a direction on the map.
+    private func mapDirection(_ screen: Direction) -> Direction {
+        guard portrait else { return screen }
+        switch screen {
+        case .right: return .down
+        case .left: return .up
+        case .down: return .right
+        case .up: return .left
+        }
+    }
+
+    // MARK: - Input
+
+    /// A swipe on screen: the hero steps at once, and keeps walking while the finger stays down.
+    func swipe(_ screen: Direction) {
+        guard state.card == nil else { return }
+        heldSwipe = screen
+        swipeJustStarted = true
+        handle(session.move(mapDirection(screen)))
+    }
+
+    /// The finger lifted: stop walking.
+    func release() { heldSwipe = nil }
 
     private func sprite(_ t: SKTexture?, at p: Pos, z: CGFloat) -> SKSpriteNode {
         let n = SKSpriteNode(texture: t, size: CGSize(width: tileSize, height: tileSize))
@@ -116,6 +148,9 @@ final class GameScene: SKScene {
         }
         heroNode = sprite(heroTexture, at: session.hero, z: 5)
         syncHUD()
+        #if DEBUG
+        print("[PocketQuest] level \(session.levelIndex) built, hero at \(session.hero.x),\(session.hero.y), portrait \(portrait)")
+        #endif
     }
 
     private func syncHUD() {
@@ -159,9 +194,8 @@ final class GameScene: SKScene {
 
     // MARK: - Clock
 
-    /// The direction held on the touch pad, a keyboard or a game controller.
-    private var heldDirection: Direction? {
-        if let d = state.held { return d }
+    /// The direction (on screen) held on a keyboard or game controller, if any.
+    private var keyDirection: Direction? {
         if let kb = GCKeyboard.coalesced?.keyboardInput {
             if kb.button(forKeyCode: .rightArrow)?.isPressed == true || kb.button(forKeyCode: .keyD)?.isPressed == true { return .right }
             if kb.button(forKeyCode: .leftArrow)?.isPressed == true || kb.button(forKeyCode: .keyA)?.isPressed == true { return .left }
@@ -179,15 +213,24 @@ final class GameScene: SKScene {
     override func update(_ currentTime: TimeInterval) {
         now = currentTime
         if state.speech != nil, now > speechUntil { state.speech = nil }
-        guard state.card == nil else { lastHeld = nil; return }
+        guard state.card == nil else { heldSwipe = nil; lastKey = nil; return }
 
-        // Hero: move at once on a new press, then repeat while held.
-        let d = heldDirection
-        if let d, d != lastHeld || now - lastStep >= Self.heroRepeat {
-            lastStep = now
-            handle(session.move(d))
+        // Swipe and hold: after a short pause, keep stepping the way the finger went.
+        if swipeJustStarted {
+            swipeJustStarted = false
+            nextRepeat = now + 0.25
+        } else if let d = heldSwipe, now >= nextRepeat {
+            nextRepeat = now + Self.heroRepeat
+            handle(session.move(mapDirection(d)))
         }
-        lastHeld = d
+
+        // Keyboard or controller: step on press, repeat while held.
+        let k = keyDirection
+        if let k, k != lastKey || now >= nextRepeat {
+            nextRepeat = now + (k != lastKey ? 0.25 : Self.heroRepeat)
+            handle(session.move(mapDirection(k)))
+        }
+        lastKey = k
 
         if now - lastEnemyStep >= enemyInterval {
             lastEnemyStep = now
@@ -203,7 +246,11 @@ final class GameScene: SKScene {
         for e in events {
             switch e {
             case .moved:
-                heroNode.run(.move(to: point(session.hero), duration: 0.08))
+                #if DEBUG
+                print("[PocketQuest] hero moved to \(session.hero.x),\(session.hero.y)")
+                #endif
+                heroNode.removeAction(forKey: "walk")
+                heroNode.run(.move(to: point(session.hero), duration: 0.08), withKey: "walk")
             case .blocked:
                 break
             case .collected:
