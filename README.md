@@ -25,6 +25,8 @@ xcodegen                     # generates PocketQuest.xcodeproj from project.yml
 open PocketQuest.xcodeproj   # run on an iPhone simulator or a device
 ```
 
+To run on your own device, set your signing team once: copy `ios/Local.xcconfig.example` to `ios/Local.xcconfig` and put your team ID in it. That file is git-ignored and survives `xcodegen`, so you don't have to pick the team in Xcode again.
+
 Finding characters uses Vision subject lifting and person masks. These only run on a real iPhone or iPad. In the simulator the app falls back to the built-in segmenter, which suits drawings and plain backgrounds. Check the Vision path on a Mac with `ios/Tools/sprite-preview.sh out-dir photo.jpg`. In debug builds, the launch argument `-demoPhotoPaths /a.jpg,/b.jpg` loads photos without the picker.
 
 Tests for the shared logic:
