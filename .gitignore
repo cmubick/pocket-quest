@@ -1,0 +1,7 @@
+node_modules
+dist
+.scratch
+*.local
+.DS_Store
+# Real kids' photos stay out of the public repo; keep test photos here locally.
+test-assets/
