@@ -71,6 +71,27 @@ public struct ToyCutout: Sendable {
 
     public var area: Int { mask.reduce(0) { $0 + ($1 ? 1 : 0) } }
 
+    /// The mask shrunk by `radius` pixels. Cut-out edges often carry a sliver of background
+    /// (wood flecks on a sprite's rim); trimming them gives cleaner sprites.
+    public func eroded(by radius: Int) -> ToyCutout {
+        guard radius > 0 else { return self }
+        var m = mask
+        for y in 0..<height {
+            for x in 0..<width where mask[y * width + x] {
+                outer: for dy in -radius...radius {
+                    for dx in -radius...radius {
+                        let nx = x + dx, ny = y + dy
+                        if nx < 0 || ny < 0 || nx >= width || ny >= height || !mask[ny * width + nx] {
+                            m[y * width + x] = false
+                            break outer
+                        }
+                    }
+                }
+            }
+        }
+        return ToyCutout(x: x, y: y, width: width, height: height, mask: m)
+    }
+
     public func contains(photoX px: Int, photoY py: Int) -> Bool {
         let lx = px - x, ly = py - y
         guard lx >= 0, ly >= 0, lx < width, ly < height else { return false }

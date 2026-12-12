@@ -20,7 +20,9 @@ public func toyPixels(_ photo: RGBAImage, _ toy: ToyCutout, limit: Int = 12_000)
 }
 
 /// Shrink one cut-out toy to a tileSize sprite: average only toy pixels, snap to its own palette, outline it.
-public func toySprite(photo: RGBAImage, toy: ToyCutout, mirrored: Bool = false) -> RGBAImage {
+public func toySprite(photo: RGBAImage, toy fullToy: ToyCutout, mirrored: Bool = false) -> RGBAImage {
+    // Drop the outermost ~1% of the toy (at least 1px), where background bleeds into the mask.
+    let toy = fullToy.eroded(by: max(1, max(fullToy.width, fullToy.height) / 100))
     let pad = 1
     let inner = tileSize - pad * 2
     let scale = Double(inner) / Double(max(toy.width, toy.height))
