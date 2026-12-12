@@ -27,7 +27,7 @@ targets:
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
-        INFOPLIST_KEY_NSCameraUsageDescription: "Take a photo of your toys to put them in your game."
+        INFOPLIST_KEY_NSCameraUsageDescription: "Take photos of your characters to put them in your game."
         ENABLE_PREVIEWS: YES
 schemes:
   PocketQuest:

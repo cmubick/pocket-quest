@@ -5,7 +5,8 @@ The iOS, web and Android apps are each written natively. They share **this folde
 | File | What it pins down |
 | --- | --- |
 | [level-generator.md](level-generator.md) | How the form + story become levels. Bit-exact: the same story builds the same game everywhere. |
-| [art-pipeline.md](art-pipeline.md) | How a cut-out toy becomes a sprite, and how tiles and items are made. |
+| [art-pipeline.md](art-pipeline.md) | How photos become a cast of characters and 64×64 sprites, and how tiles and items are made. |
+| [game-rules.md](game-rules.md) | How the game plays: moving, items, baddies, hearts, friends. |
 | [game-format.md](game-format.md) | The `.pocketquest` file every platform saves and opens. |
 | [test-vectors/](test-vectors/) | Expected outputs. Every platform's test suite must reproduce them exactly. |
 

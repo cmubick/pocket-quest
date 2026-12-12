@@ -1,5 +1,5 @@
-// Mac command-line check of the iOS art pipeline: runs the app's ToyFinder (Vision) and the
-// sprite builder on photos and writes the sprites as PNGs (scaled 8x) so you can look at them.
+// Mac command-line check of the iOS art pipeline: runs the app's CharacterFinder (Vision) and the
+// sprite builder on photos and writes the sprites as PNGs (each 256 px wide) so you can look at them.
 //
 // Run with Tools/sprite-preview.sh (it compiles this with the app and kit sources):
 //   ios/Tools/sprite-preview.sh out-dir photo1.jpg photo2.jpg ...
@@ -28,14 +28,14 @@ struct SpritePreview {
             }
             let start = Date()
             do {
-                let result = try ToyFinder.find(in: image)
+                let result = try CharacterFinder.find(in: image)
                 let found = Date().timeIntervalSince(start)
-                print("\(name): \(result.toys.count) toys in \(String(format: "%.2f", found))s, boxes:",
-                      result.toys.map { "(\($0.x),\($0.y) \($0.width)x\($0.height))" }.joined(separator: " "))
-                for hero in result.toys.indices {
-                    let sheet = buildSpriteSheet(photo: result.photo, toys: result.toys, heroIndex: hero)
+                print("\(name): \(result.characters.count) characters in \(String(format: "%.2f", found))s, boxes:",
+                      result.characters.map { "(\($0.x),\($0.y) \($0.width)x\($0.height))" }.joined(separator: " "))
+                for hero in result.characters.indices {
+                    let sheet = buildSpriteSheet(photo: result.photo, characters: result.characters, heroIndex: hero)
                     let strip = SpriteName.allCases.map { sheet[$0]! }
-                    try writePNG(hstack(strip, scale: 8), to: "\(outDir)/\(name)-hero\(hero).png")
+                    try writePNG(hstack(strip, scale: 256 / tileSize), to: "\(outDir)/\(name)-hero\(hero).png")
                 }
             } catch {
                 print("\(name): \(error)")

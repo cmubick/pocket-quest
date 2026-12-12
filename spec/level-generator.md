@@ -69,3 +69,14 @@ Levels are built in order with **one shared random stream**. For each level, rep
 9. **Items** are the first M cells of the pool that are not enemies.
 
 The level is named `"Chapter <i+1>"`.
+
+## 7. Friends
+
+Friends are placed **after** the levels, with their own random stream, so adding or removing friends never changes
+walls, items or enemies. Up to 3 friends stand in each level (`F = min(friends, 3)`).
+
+1. Start a new mulberry32 stream at `seed XOR 0xF12ED5`.
+2. For each level in order: take the flood-fill list (§6 step 3), and remove the exit, items, enemies, and any cell with Manhattan distance ≤ 2 from the start.
+3. Shuffle it as in §6 step 7, and take the first `F` cells.
+
+Friends take turns: slot `j` of level `i` is friend number `(i·3 + j) mod friends`, in cast order.
