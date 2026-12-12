@@ -1,0 +1,788 @@
+[
+  {
+    "form": {
+      "title": "Robo Rescue",
+      "heroName": "Bolt",
+      "villain": "chompers",
+      "collectible": "gears",
+      "difficulty": "easy",
+      "story": "The chompers stole all the gears from Robo Town. Bolt has to sneak into their caves to get them back. The last cave is the darkest. Bolt makes it home and everyone dances!"
+    },
+    "seedText": "Robo Rescue\nBolt\nchompers\ngears\neasy\nThe chompers stole all the gears from Robo Town. Bolt has to sneak into their caves to get them back. The last cave is the darkest. Bolt makes it home and everyone dances!",
+    "seed": 3288795051,
+    "sentences": [
+      "The chompers stole all the gears from Robo Town.",
+      "Bolt has to sneak into their caves to get them back.",
+      "The last cave is the darkest.",
+      "Bolt makes it home and everyone dances!"
+    ],
+    "ending": "Bolt makes it home and everyone dances!",
+    "levels": [
+      {
+        "name": "Chapter 1",
+        "intro": "The chompers stole all the gears from Robo Town.",
+        "map": [
+          "################",
+          "#....#.......#.#",
+          "#......#.#.....#",
+          "#...#.........##",
+          "#.......#......#",
+          "#.......#...#..#",
+          "#...#....#.....#",
+          "#..##..##....#.#",
+          "##.....#.......#",
+          "#..........#..##",
+          "##........#....#",
+          "################"
+        ],
+        "start": {
+          "x": 1,
+          "y": 1
+        },
+        "exit": {
+          "x": 14,
+          "y": 10
+        },
+        "items": [
+          {
+            "x": 7,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 9,
+            "y": 3
+          }
+        ],
+        "enemies": [
+          {
+            "x": 10,
+            "y": 6
+          }
+        ]
+      },
+      {
+        "name": "Chapter 2",
+        "intro": "Bolt has to sneak into their caves to get them back.",
+        "map": [
+          "################",
+          "#..........#...#",
+          "#..............#",
+          "##....#....#..##",
+          "#..#.........###",
+          "#.........#.#..#",
+          "#.........#.#..#",
+          "#.......#.....##",
+          "#........#.....#",
+          "#..............#",
+          "#.#........#...#",
+          "################"
+        ],
+        "start": {
+          "x": 1,
+          "y": 1
+        },
+        "exit": {
+          "x": 14,
+          "y": 10
+        },
+        "items": [
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 13,
+            "y": 1
+          },
+          {
+            "x": 8,
+            "y": 3
+          }
+        ],
+        "enemies": [
+          {
+            "x": 14,
+            "y": 9
+          }
+        ]
+      },
+      {
+        "name": "Chapter 3",
+        "intro": "The last cave is the darkest.",
+        "map": [
+          "################",
+          "#.............##",
+          "#.......#...#..#",
+          "#......####..#.#",
+          "#.....#...#....#",
+          "##..#.#.#......#",
+          "##..#..........#",
+          "#............#.#",
+          "#........#.....#",
+          "#.#............#",
+          "#.#..#........##",
+          "################"
+        ],
+        "start": {
+          "x": 1,
+          "y": 1
+        },
+        "exit": {
+          "x": 13,
+          "y": 10
+        },
+        "items": [
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 5,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 5
+          }
+        ],
+        "enemies": [
+          {
+            "x": 13,
+            "y": 8
+          },
+          {
+            "x": 7,
+            "y": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "form": {
+      "title": "Robo Rescue",
+      "heroName": "Bolt",
+      "villain": "chompers",
+      "collectible": "gears",
+      "difficulty": "normal",
+      "story": "The chompers stole all the gears from Robo Town. Bolt has to sneak into their caves to get them back. The last cave is the darkest. Bolt makes it home and everyone dances!"
+    },
+    "seedText": "Robo Rescue\nBolt\nchompers\ngears\nnormal\nThe chompers stole all the gears from Robo Town. Bolt has to sneak into their caves to get them back. The last cave is the darkest. Bolt makes it home and everyone dances!",
+    "seed": 4166755486,
+    "sentences": [
+      "The chompers stole all the gears from Robo Town.",
+      "Bolt has to sneak into their caves to get them back.",
+      "The last cave is the darkest.",
+      "Bolt makes it home and everyone dances!"
+    ],
+    "ending": "Bolt makes it home and everyone dances!",
+    "levels": [
+      {
+        "name": "Chapter 1",
+        "intro": "The chompers stole all the gears from Robo Town.",
+        "map": [
+          "################",
+          "#...#...#.#..#.#",
+          "#.............##",
+          "#..............#",
+          "##........#....#",
+          "#..#....#..#.#.#",
+          "#...#.#.#......#",
+          "#.......#...#..#",
+          "#.......#....#.#",
+          "###.#.....#...##",
+          "#..............#",
+          "################"
+        ],
+        "start": {
+          "x": 1,
+          "y": 1
+        },
+        "exit": {
+          "x": 14,
+          "y": 10
+        },
+        "items": [
+          {
+            "x": 7,
+            "y": 8
+          },
+          {
+            "x": 7,
+            "y": 4
+          },
+          {
+            "x": 5,
+            "y": 6
+          },
+          {
+            "x": 3,
+            "y": 6
+          }
+        ],
+        "enemies": [
+          {
+            "x": 13,
+            "y": 10
+          }
+        ]
+      },
+      {
+        "name": "Chapter 2",
+        "intro": "Bolt has to sneak into their caves to get them back.",
+        "map": [
+          "################",
+          "#......#.......#",
+          "#..##..........#",
+          "##...#.........#",
+          "#.#.#...#.#....#",
+          "#.....#....#...#",
+          "###.......#....#",
+          "#........#.##..#",
+          "#.......##.....#",
+          "#..............#",
+          "#.#...#........#",
+          "################"
+        ],
+        "start": {
+          "x": 1,
+          "y": 1
+        },
+        "exit": {
+          "x": 14,
+          "y": 10
+        },
+        "items": [
+          {
+            "x": 4,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 5
+          },
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "x": 13,
+            "y": 2
+          }
+        ],
+        "enemies": [
+          {
+            "x": 12,
+            "y": 3
+          },
+          {
+            "x": 14,
+            "y": 8
+          }
+        ]
+      },
+      {
+        "name": "Chapter 3",
+        "intro": "The last cave is the darkest.",
+        "map": [
+          "################",
+          "#..#....#.....##",
+          "#...#..........#",
+          "##.##.##...#...#",
+          "#......#.......#",
+          "#...#.#..##.#..#",
+          "#....#...#.....#",
+          "#....#.....#...#",
+          "#.....##......##",
+          "##...#....##...#",
+          "#...#....#.....#",
+          "################"
+        ],
+        "start": {
+          "x": 1,
+          "y": 1
+        },
+        "exit": {
+          "x": 10,
+          "y": 10
+        },
+        "items": [
+          {
+            "x": 9,
+            "y": 3
+          },
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 9,
+            "y": 7
+          },
+          {
+            "x": 7,
+            "y": 2
+          }
+        ],
+        "enemies": [
+          {
+            "x": 13,
+            "y": 9
+          },
+          {
+            "x": 7,
+            "y": 5
+          },
+          {
+            "x": 13,
+            "y": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "form": {
+      "title": "Dino Dash 🦖",
+      "heroName": "Rexy",
+      "villain": "space bugs",
+      "collectible": "eggs",
+      "difficulty": "hard",
+      "story": "Rexy lost her eggs!   The space bugs took them to the moon.\nRexy builds a rocket. She flies fast. The bugs are sneaky? Rexy is sneakier. She brings every egg home."
+    },
+    "seedText": "Dino Dash 🦖\nRexy\nspace bugs\neggs\nhard\nRexy lost her eggs!   The space bugs took them to the moon.\nRexy builds a rocket. She flies fast. The bugs are sneaky? Rexy is sneakier. She brings every egg home.",
+    "seed": 28947203,
+    "sentences": [
+      "Rexy lost her eggs!",
+      "The space bugs took them to the moon.",
+      "Rexy builds a rocket.",
+      "She flies fast.",
+      "The bugs are sneaky?",
+      "Rexy is sneakier.",
+      "She brings every egg home."
+    ],
+    "ending": "She brings every egg home.",
+    "levels": [
+      {
+        "name": "Chapter 1",
+        "intro": "Rexy lost her eggs!",
+        "map": [
+          "################",
+          "#..#..#.#....###",
+          "#....#.##.#.#..#",
+          "#.#.......#....#",
+          "#.##.##..#.....#",
+          "##..###.#......#",
+          "#...#.......#..#",
+          "#.............##",
+          "#..#...........#",
+          "#.........#...##",
+          "#.........#.#..#",
+          "################"
+        ],
+        "start": {
+          "x": 1,
+          "y": 1
+        },
+        "exit": {
+          "x": 14,
+          "y": 10
+        },
+        "items": [
+          {
+            "x": 7,
+            "y": 9
+          },
+          {
+            "x": 7,
+            "y": 4
+          },
+          {
+            "x": 9,
+            "y": 9
+          },
+          {
+            "x": 8,
+            "y": 7
+          },
+          {
+            "x": 9,
+            "y": 5
+          }
+        ],
+        "enemies": [
+          {
+            "x": 7,
+            "y": 3
+          },
+          {
+            "x": 10,
+            "y": 8
+          }
+        ]
+      },
+      {
+        "name": "Chapter 2",
+        "intro": "The space bugs took them to the moon. Rexy builds a rocket.",
+        "map": [
+          "################",
+          "#....##..##....#",
+          "#......#..##...#",
+          "#.#.........#..#",
+          "#.....#.##.....#",
+          "#..............#",
+          "##........#.#..#",
+          "##.#...#.#...###",
+          "#..#..........##",
+          "#.#.#.##.......#",
+          "#..........##..#",
+          "################"
+        ],
+        "start": {
+          "x": 1,
+          "y": 1
+        },
+        "exit": {
+          "x": 14,
+          "y": 10
+        },
+        "items": [
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 1,
+            "y": 9
+          },
+          {
+            "x": 8,
+            "y": 7
+          },
+          {
+            "x": 2,
+            "y": 7
+          },
+          {
+            "x": 2,
+            "y": 6
+          }
+        ],
+        "enemies": [
+          {
+            "x": 3,
+            "y": 10
+          },
+          {
+            "x": 12,
+            "y": 1
+          },
+          {
+            "x": 12,
+            "y": 7
+          }
+        ]
+      },
+      {
+        "name": "Chapter 3",
+        "intro": "She flies fast.",
+        "map": [
+          "################",
+          "#....#.....##..#",
+          "#........#.#...#",
+          "#.....#.#...#..#",
+          "#.....#.#....#.#",
+          "#........#.....#",
+          "#...#...##..#.##",
+          "#.#.....#......#",
+          "#...........#..#",
+          "##.#....#.....##",
+          "##..........#..#",
+          "################"
+        ],
+        "start": {
+          "x": 1,
+          "y": 1
+        },
+        "exit": {
+          "x": 13,
+          "y": 1
+        },
+        "items": [
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "x": 13,
+            "y": 10
+          },
+          {
+            "x": 10,
+            "y": 2
+          },
+          {
+            "x": 7,
+            "y": 2
+          },
+          {
+            "x": 13,
+            "y": 9
+          }
+        ],
+        "enemies": [
+          {
+            "x": 10,
+            "y": 7
+          },
+          {
+            "x": 10,
+            "y": 10
+          },
+          {
+            "x": 11,
+            "y": 8
+          },
+          {
+            "x": 12,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "name": "Chapter 4",
+        "intro": "The bugs are sneaky? Rexy is sneakier.",
+        "map": [
+          "################",
+          "#..............#",
+          "#...........##.#",
+          "#..#.#........##",
+          "#...#..........#",
+          "##.##..###.#####",
+          "#.....#....#.#.#",
+          "#...#.........##",
+          "#.#............#",
+          "#.##.#...#.....#",
+          "#.#...#........#",
+          "################"
+        ],
+        "start": {
+          "x": 1,
+          "y": 1
+        },
+        "exit": {
+          "x": 14,
+          "y": 10
+        },
+        "items": [
+          {
+            "x": 9,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 6
+          },
+          {
+            "x": 8,
+            "y": 8
+          },
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 8,
+            "y": 10
+          }
+        ],
+        "enemies": [
+          {
+            "x": 7,
+            "y": 6
+          },
+          {
+            "x": 7,
+            "y": 10
+          },
+          {
+            "x": 1,
+            "y": 8
+          },
+          {
+            "x": 14,
+            "y": 9
+          },
+          {
+            "x": 11,
+            "y": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "form": {
+      "title": "Tiny",
+      "heroName": "Pip",
+      "villain": "crabs",
+      "collectible": "shells",
+      "difficulty": "easy",
+      "story": "Pip goes on an adventure."
+    },
+    "seedText": "Tiny\nPip\ncrabs\nshells\neasy\nPip goes on an adventure.",
+    "seed": 2464622793,
+    "sentences": [
+      "Pip goes on an adventure."
+    ],
+    "ending": "Pip gathered every shells and the crabs were no more. The end.",
+    "levels": [
+      {
+        "name": "Chapter 1",
+        "intro": "Pip presses on.",
+        "map": [
+          "################",
+          "#......#...#.#.#",
+          "#..#.#...#.....#",
+          "#...#....#.#...#",
+          "#............#.#",
+          "#............#.#",
+          "##.............#",
+          "#..#.#.........#",
+          "#.......#.....##",
+          "#.#.......#..#.#",
+          "#..........#...#",
+          "################"
+        ],
+        "start": {
+          "x": 1,
+          "y": 1
+        },
+        "exit": {
+          "x": 14,
+          "y": 9
+        },
+        "items": [
+          {
+            "x": 10,
+            "y": 6
+          },
+          {
+            "x": 8,
+            "y": 7
+          },
+          {
+            "x": 8,
+            "y": 9
+          }
+        ],
+        "enemies": [
+          {
+            "x": 1,
+            "y": 9
+          }
+        ]
+      },
+      {
+        "name": "Chapter 2",
+        "intro": "Pip presses on.",
+        "map": [
+          "################",
+          "#..##......#...#",
+          "#..#......##...#",
+          "##..##.....#.#.#",
+          "##...........#.#",
+          "#...##.....#.#.#",
+          "#.#....#.#.....#",
+          "#...#....#..#..#",
+          "#....#......#.##",
+          "#.........#.#..#",
+          "#.#..#.......#.#",
+          "################"
+        ],
+        "start": {
+          "x": 1,
+          "y": 1
+        },
+        "exit": {
+          "x": 14,
+          "y": 10
+        },
+        "items": [
+          {
+            "x": 1,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 4
+          },
+          {
+            "x": 7,
+            "y": 3
+          }
+        ],
+        "enemies": [
+          {
+            "x": 9,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "name": "Chapter 3",
+        "intro": "Pip goes on an adventure.",
+        "map": [
+          "################",
+          "#.............##",
+          "#.#.....#......#",
+          "#......#..##..##",
+          "#....#...##.#..#",
+          "#..............#",
+          "##........#....#",
+          "#........#.....#",
+          "#..#.........#.#",
+          "#...........##.#",
+          "#............#.#",
+          "################"
+        ],
+        "start": {
+          "x": 1,
+          "y": 1
+        },
+        "exit": {
+          "x": 14,
+          "y": 10
+        },
+        "items": [
+          {
+            "x": 6,
+            "y": 2
+          },
+          {
+            "x": 13,
+            "y": 5
+          },
+          {
+            "x": 13,
+            "y": 2
+          }
+        ],
+        "enemies": [
+          {
+            "x": 4,
+            "y": 10
+          },
+          {
+            "x": 6,
+            "y": 9
+          }
+        ]
+      }
+    ]
+  }
+]
