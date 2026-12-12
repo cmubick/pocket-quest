@@ -1,0 +1,4 @@
+// Signing for running on your own iPhone or iPad.
+// Your Apple team ID goes in Local.xcconfig, next to this file. It's git-ignored, so the ID stays out of the
+// public repo and survives `xcodegen`. To set it up: copy Local.xcconfig.example to Local.xcconfig and fill it in.
+#include? "Local.xcconfig"
