@@ -4,7 +4,7 @@ import SwiftUI
 struct PocketQuestApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ShelfView()
         }
     }
 }

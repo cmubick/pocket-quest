@@ -5,7 +5,7 @@ set -euo pipefail
 here="$(cd "$(dirname "$0")/.." && pwd)"
 tmp="$(mktemp -d)"
 # Compile everything as one module, so drop the app files' `import PocketQuestKit`.
-for f in "$here/PocketQuest/ToyFinder.swift" "$here/PocketQuest/Pixels+CoreGraphics.swift"; do
+for f in "$here/PocketQuest/CharacterFinder.swift" "$here/PocketQuest/Pixels+CoreGraphics.swift"; do
   sed '/^import PocketQuestKit$/d' "$f" > "$tmp/$(basename "$f")"
 done
 swiftc -O -parse-as-library -o "$tmp/sprite-preview" \

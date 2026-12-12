@@ -58,8 +58,8 @@ public struct RGBAImage: Sendable {
     }
 }
 
-/// One toy found in a photo: its bounding box in the photo and a mask the same size (true = toy).
-public struct ToyCutout: Sendable {
+/// One character found in a photo: its bounding box in the photo and a mask the same size (true = character).
+public struct Cutout: Sendable {
     public var x: Int, y: Int, width: Int, height: Int
     public var mask: [Bool]
 
@@ -73,7 +73,7 @@ public struct ToyCutout: Sendable {
 
     /// The mask shrunk by `radius` pixels. Cut-out edges often carry a sliver of background
     /// (wood flecks on a sprite's rim); trimming them gives cleaner sprites.
-    public func eroded(by radius: Int) -> ToyCutout {
+    public func eroded(by radius: Int) -> Cutout {
         guard radius > 0 else { return self }
         var m = mask
         for y in 0..<height {
@@ -89,7 +89,7 @@ public struct ToyCutout: Sendable {
                 }
             }
         }
-        return ToyCutout(x: x, y: y, width: width, height: height, mask: m)
+        return Cutout(x: x, y: y, width: width, height: height, mask: m)
     }
 
     public func contains(photoX px: Int, photoY py: Int) -> Bool {
@@ -98,8 +98,8 @@ public struct ToyCutout: Sendable {
         return mask[ly * width + lx]
     }
 
-    /// Build cut-outs from a full-photo mask per toy (as Vision returns them): crop each to its bounding box.
-    public static func fromFullMask(_ full: [Bool], photoWidth w: Int, photoHeight h: Int) -> ToyCutout? {
+    /// Build cut-outs from a full-photo mask per character (as Vision returns them): crop each to its bounding box.
+    public static func fromFullMask(_ full: [Bool], photoWidth w: Int, photoHeight h: Int) -> Cutout? {
         var x0 = w, y0 = h, x1 = -1, y1 = -1
         for y in 0..<h {
             for x in 0..<w where full[y * w + x] {
@@ -112,6 +112,6 @@ public struct ToyCutout: Sendable {
         for y in 0..<bh {
             for x in 0..<bw { m[y * bw + x] = full[(y + y0) * w + x + x0] }
         }
-        return ToyCutout(x: x0, y: y0, width: bw, height: bh, mask: m)
+        return Cutout(x: x0, y: y0, width: bw, height: bh, mask: m)
     }
 }
