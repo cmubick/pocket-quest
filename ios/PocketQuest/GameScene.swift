@@ -265,6 +265,7 @@ final class GameScene: SKScene {
                                           exitOpen: session.exitOpen)
                 speechUntil = now + 3
             case .hurt:
+                heldSwipe = nil // a hit stops the walk; swipe again to go
                 heroNode.removeAllActions()
                 heroNode.position = point(session.hero)
                 safeUntil = now + Self.grace
