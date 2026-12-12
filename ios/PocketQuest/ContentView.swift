@@ -30,6 +30,15 @@ struct ContentView: View {
             guard let item else { return }
             Task { await load(item) }
         }
+        #if DEBUG
+        // For simulator checks: `-demoPhotoPath /path/in/app/container.jpg` skips the picker.
+        .task {
+            if let path = UserDefaults.standard.string(forKey: "demoPhotoPath"),
+               let data = FileManager.default.contents(atPath: path) {
+                await analyse(data)
+            }
+        }
+        #endif
     }
 
     private var isWorking: Bool {
@@ -38,11 +47,18 @@ struct ContentView: View {
     }
 
     private func load(_ item: PhotosPickerItem) async {
+        guard let data = try? await item.loadTransferable(type: Data.self) else {
+            message = "That photo didn't work. Try another one."
+            return
+        }
+        await analyse(data)
+    }
+
+    private func analyse(_ data: Data) async {
         step = .working
         message = nil
         do {
-            guard let data = try await item.loadTransferable(type: Data.self),
-                  let image = UIImage(data: data)?.uprightCGImage else { throw ToyFinder.Failure.unreadablePhoto }
+            guard let image = UIImage(data: data)?.uprightCGImage else { throw ToyFinder.Failure.unreadablePhoto }
             let result = try await Task.detached(priority: .userInitiated) { try ToyFinder.find(in: image) }.value
             step = .pickHero(result)
         } catch ToyFinder.Failure.noToys {
