@@ -10,6 +10,7 @@ struct PlayView: View {
     @State private var state = PlayState()
     @State private var scene: GameScene?
     @State private var anchor: CGPoint?
+    @State private var swipeDirection: Direction?
 
     /// How far a finger travels before it counts as a swipe, in points.
     static let swipeDistance: CGFloat = 22
@@ -63,8 +64,8 @@ struct PlayView: View {
         #endif
     }
 
-    /// Each time the finger travels `swipeDistance` one way, that's a swipe: the hero steps that way and keeps
-    /// walking while the finger stays down. Changing direction mid-drag turns the hero.
+    /// A finger travelling `swipeDistance` one way is a swipe: the hero steps that way once, and keeps walking
+    /// only while the finger stays down. Changing direction mid-drag turns the hero.
     private var swipes: some Gesture {
         DragGesture(minimumDistance: 10)
             .onChanged { v in
@@ -72,10 +73,16 @@ struct PlayView: View {
                 let dx = v.location.x - from.x, dy = v.location.y - from.y
                 guard max(abs(dx), abs(dy)) >= Self.swipeDistance else { return }
                 anchor = v.location
-                scene?.swipe(abs(dx) > abs(dy) ? (dx > 0 ? .right : .left) : (dy > 0 ? .down : .up))
+                let d: Direction = abs(dx) > abs(dy) ? (dx > 0 ? .right : .left) : (dy > 0 ? .down : .up)
+                // One flick is one step. Only a turn counts as a new swipe; holding keeps walking.
+                if d != swipeDirection {
+                    swipeDirection = d
+                    scene?.swipe(d)
+                }
             }
             .onEnded { _ in
                 anchor = nil
+                swipeDirection = nil
                 scene?.release()
             }
     }
@@ -119,7 +126,7 @@ struct StoryCard: View {
                 if level == 0 { Text(game.spec.form.title).font(.largeTitle.bold()) }
                 Text(game.spec.levels[level].name).font(.title2.bold())
                 Text(game.spec.levels[level].intro).font(.title3).multilineTextAlignment(.center)
-                Text("Swipe to move. Collect every \(game.spec.form.collectible), then reach the door.")
+                Text("Swipe to move. Collect all the \(game.spec.form.collectible), then reach the door.")
                     .font(.callout).foregroundStyle(.secondary)
                 Button("Go!") { scene?.beginLevel() }.buttonStyle(.borderedProminent).controlSize(.large)
             case .levelDone:
