@@ -10,7 +10,7 @@ enum ToyFinder {
         var toys: [ToyCutout] // left to right
     }
 
-    enum Failure: Error { case unreadablePhoto, noToys }
+    enum Failure: Error { case unreadablePhoto, noToys, needsRealDevice }
 
     /// Photos are analysed at this size: plenty for 32px sprites, and fast.
     static let workingSize = 1024
@@ -21,7 +21,16 @@ enum ToyFinder {
         }
         let request = VNGenerateForegroundInstanceMaskRequest()
         let handler = VNImageRequestHandler(cgImage: small, options: [:])
-        try handler.perform([request])
+        do {
+            try handler.perform([request])
+        } catch {
+            #if targetEnvironment(simulator)
+            // The simulator can't create Vision's inference context for subject lifting (error 9).
+            throw Failure.needsRealDevice
+            #else
+            throw error
+            #endif
+        }
         guard let observation = request.results?.first else { throw Failure.noToys }
 
         var toys = [ToyCutout]()

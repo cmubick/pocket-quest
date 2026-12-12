@@ -61,6 +61,9 @@ struct ContentView: View {
             guard let image = UIImage(data: data)?.uprightCGImage else { throw ToyFinder.Failure.unreadablePhoto }
             let result = try await Task.detached(priority: .userInitiated) { try ToyFinder.find(in: image) }.value
             step = .pickHero(result)
+        } catch ToyFinder.Failure.needsRealDevice {
+            message = "Finding toys needs a real iPhone or iPad. The simulator can't run it."
+            step = .photo
         } catch ToyFinder.Failure.noToys {
             message = "I couldn't spot any toys in that one. Try a photo with the toys side by side."
             step = .photo
@@ -147,7 +150,10 @@ struct HeroStep: View {
         }
         .task {
             let r = result
-            toySprites = await Task.detached { r.toys.map { toySprite(photo: r.photo, toy: $0) } }.value
+            toySprites = await Task.detached {
+                let balanced = whiteBalanced(photo: r.photo, toys: r.toys)
+                return r.toys.map { toySprite(photo: balanced, toy: $0) }
+            }.value
         }
         .task(id: heroIndex) {
             let r = result, hero = heroIndex

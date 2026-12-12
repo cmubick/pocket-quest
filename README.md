@@ -25,7 +25,7 @@ xcodegen                     # generates PocketQuest.xcodeproj from project.yml
 open PocketQuest.xcodeproj   # run on an iPhone simulator or a device
 ```
 
-To try it in the simulator, drag photos of toys onto the simulator window to add them to Photos, then pick one in the app.
+Finding toys uses Vision subject lifting, which only runs on a real iPhone or iPad (the simulator fails with Vision error 9). Run on a device, or check the art pipeline on the Mac with `ios/Tools/sprite-preview.sh out-dir photo.jpg`.
 
 Tests for the shared logic:
 

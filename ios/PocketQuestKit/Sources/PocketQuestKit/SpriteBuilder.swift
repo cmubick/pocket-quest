@@ -179,11 +179,13 @@ public func buildSpriteSheet(photo: RGBAImage, toys: [ToyCutout], heroIndex: Int
     precondition(!toys.isEmpty)
     let hero = toys[min(max(0, heroIndex), toys.count - 1)]
     let enemy = toys.indices.first { $0 != heroIndex }.map { toys[$0] } ?? hero
-    let t = theme(photo: photo, toys: toys)
+    // Toys and items use colour-corrected pixels; floor and walls keep the photo's own warm tones.
+    let balanced = whiteBalanced(photo: photo, toys: toys)
+    let t = theme(photo: balanced, toys: toys)
     let bgPal = kmeans(backgroundPixels(photo, toys: toys), k: 5)
     return [
-        .hero: toySprite(photo: photo, toy: hero),
-        .enemy: toySprite(photo: photo, toy: enemy, mirrored: true),
+        .hero: toySprite(photo: balanced, toy: hero),
+        .enemy: toySprite(photo: balanced, toy: enemy, mirrored: true),
         .item: renderTemplate(templates[.item]!, t),
         .goal: renderTemplate(templates[.goal]!, t),
         .floor: stripTexture(photo, from: 0.82, to: 1, palette: bgPal.map { $0.shaded(0.8) }, seed: 1),
