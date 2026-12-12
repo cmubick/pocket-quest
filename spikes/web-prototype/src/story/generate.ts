@@ -32,14 +32,19 @@ export interface GameSpec {
 export const MAP_W = 16;
 export const MAP_H = 12;
 
-/** FNV-1a string hash → 32-bit seed. */
+/** FNV-1a 32-bit over the UTF-8 bytes of a string (spec/level-generator.md). */
 export function hash(s: string): number {
   let h = 0x811c9dc5;
-  for (let i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i);
+  for (const b of new TextEncoder().encode(s)) {
+    h ^= b;
     h = Math.imul(h, 0x01000193);
   }
   return h >>> 0;
+}
+
+/** The text the seed is hashed from: form fields joined by newlines, in a fixed order. */
+export function seedText(f: GameForm): string {
+  return [f.title, f.heroName, f.villain, f.collectible, f.difficulty, f.story].join('\n');
 }
 
 /** mulberry32: small seeded PRNG so the same story always builds the same game. */
@@ -121,7 +126,7 @@ function buildLevel(rand: () => number, wallRate: number, nItems: number, nEnemi
 }
 
 export function generateGame(form: GameForm): GameSpec {
-  const seed = hash(JSON.stringify(form));
+  const seed = hash(seedText(form));
   const rand = rng(seed);
   const cfg = SETTINGS[form.difficulty];
   const { intros, ending } = chapters(form.story, cfg.levels);

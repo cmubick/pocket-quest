@@ -1,39 +1,38 @@
 # Pocket Quest
 
-Turn a photo of your toys into a little game you can play.
+Kids photograph their own toys and turn them into a little game that stars those toys.
 
-A kid snaps a photo of their toys (LEGO creatures, action figures, plushies) on a table, taps which one is the hero, writes a few sentences of story, and gets a playable top-down adventure starring their own toys as pixel art.
+* **iOS first**, then web, then Android. Each is built natively, with no cross-platform framework.
+* **Everything runs on the device.** No accounts, no cloud AI, no tracking.
+* The plan and the reasons behind it are in the [requirements and architecture doc](https://claude.ai/artifact/8XjjnosaX1Lr9PuVSVzLQN).
 
-## How it works
+## Layout
 
-1. **Photo → creatures** (`src/art/segment.ts`). The edges of a toy photo are almost always background, so we learn the background colours from the photo's left and right edges, row by row, and mark every pixel that looks different. Blobs that are only slightly different (bright wood grain) are dropped unless they touch something clearly not background. Nearby blobs are grouped into creatures.
-2. **Creatures → sprites** (`src/art/sprites.ts`). Each creature is shrunk to a 32×32 sprite using only its own pixels, snapped to a small palette, and outlined. The photo's background becomes the floor and wall tiles; the toys' colours paint the collectibles and the exit door.
-3. **Form + story → levels** (`src/story/generate.ts`). The story is split into chapters, one per level, with the last sentence as the ending. Everything is seeded from the text, so the same story always builds the same game. Every level is checked to be winnable.
-4. **Play** (`src/game/engine.ts`). Collect everything, dodge the baddies, reach the door. Arrow keys / WASD, or the on-screen pad on touch screens.
+| Folder | What's in it |
+| --- | --- |
+| [`spec/`](spec/) | The shared contract: level generator, art pipeline, game file format, and test vectors every platform must match. |
+| [`ios/`](ios/) | The iPhone and iPad app (Swift, SwiftUI, Vision, SpriteKit). |
+| [`ios/PocketQuestKit/`](ios/PocketQuestKit/) | Platform-independent Swift logic (levels, sprites). Tests run on macOS and Linux. |
+| [`spikes/web-prototype/`](spikes/web-prototype/) | The first throwaway web test. It's the reference implementation that generates the spec's test vectors, and a starting point for the web app later. |
 
-Everything runs in the browser; photos never leave the device.
+## iOS
 
-## Develop
-
-```sh
-npm install
-npm run dev        # http://localhost:5173
-npm test           # unit tests
-npm run build      # static site in dist/
-```
-
-Debug the art pipeline on real photos (writes PNGs you can look at):
+Needs Xcode 16 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
 
 ```sh
-npm run segment -- /tmp/out photo1.jpg photo2.jpg   # masks + boxes
-npm run sprites -- /tmp/sheet.png photo.jpg 1       # sprite sheet, hero = creature 1
+cd ios
+xcodegen                     # generates PocketQuest.xcodeproj from project.yml
+open PocketQuest.xcodeproj   # run on an iPhone simulator or a device
 ```
 
-Put local test photos in `test-assets/` (git-ignored).
+To try it in the simulator, drag photos of toys onto the simulator window to add them to Photos, then pick one in the app.
 
-## Roadmap
+Tests for the shared logic:
 
-- Let Claude turn the kid's story into richer levels, dialogue and item names.
-- Let the kid fix a cut-out (tap to add/remove bits) when the background is busy.
-- Multiple photos: more creatures, more baddie types.
-- Share a finished game with a link.
+```sh
+cd ios/PocketQuestKit && swift test
+```
+
+## Status
+
+Milestone 1 (in progress): pick a photo, Vision cuts out each toy, tap your hero, see the generated game art.

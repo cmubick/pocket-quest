@@ -1,7 +1,16 @@
+# Node (web spike)
 node_modules
 dist
-.scratch
 *.local
+
+# Swift / Xcode
+.build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.swiftpm/
+
 .DS_Store
-# Real kids' photos stay out of the public repo; keep test photos here locally.
+
+# Real kids' photos stay out of this public repo. Keep local test photos here.
 test-assets/

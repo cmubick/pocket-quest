@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  spec-vectors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Platform copies match the spec
+        run: scripts/check-vectors.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Reference implementation still produces the spec vectors
+        working-directory: spikes/web-prototype
+        run: |
+          npm ci
+          npx tsx tools/make-test-vectors.ts ../../spec/test-vectors
+          git diff --exit-code ../../spec/test-vectors
+
+  pocketquestkit:
+    runs-on: ubuntu-latest
+    container: swift:6.2-noble
+    steps:
+      - uses: actions/checkout@v4
+      - name: swift test
+        working-directory: ios/PocketQuestKit
+        run: swift test
