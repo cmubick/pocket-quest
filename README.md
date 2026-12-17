@@ -56,3 +56,7 @@ downloads a `.pocketquest` file, and **Open a saved game** plays one.
 * Milestone 2 (in progress): several photos make one cast. Give each character a role (hero, baddie, friend), write the story, play the SpriteKit game, and keep games on a shelf.
 * Web, first cut (done): the level generator matches the spec vectors exactly, the game rules run as a pure engine, and you can play a game made from a typed story with a built-in sample cast, at laptop and phone width. `.pocketquest` files can be saved and opened.
 * Web, next: characters cut out of pictures and sprites made from them, cast roles, and the shelf.
+
+## License
+
+Pocket Quest is released under the [MIT License](LICENSE).
