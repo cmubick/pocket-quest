@@ -22,6 +22,21 @@ jobs:
           npx tsx tools/make-test-vectors.ts ../../spec/test-vectors
           git diff --exit-code ../../spec/test-vectors
 
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
   pocketquestkit:
     runs-on: ubuntu-latest
     container: swift:6.2-noble
